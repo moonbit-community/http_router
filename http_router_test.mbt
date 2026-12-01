@@ -1,7 +1,7 @@
 ///|
 async fn dummy_handler(
-  _req : @http.Request,
-  _body : &@io.Reader,
+  _req : @http.RequestHeader,
+  _body : &@io.BinaryReader,
   conn : @http.ServerConnection,
   _params : @http_router.Params,
 ) -> Unit {
@@ -212,8 +212,8 @@ async test "test case insensitive path fix" {
 ///|
 async test "test not found handler" {
   async fn not_found_handler(
-    _req : @http.Request,
-    _body : &@io.Reader,
+    _req : @http.RequestHeader,
+    _body : &@io.BinaryReader,
     conn : @http.ServerConnection,
   ) -> Unit {
     conn.send_response(404, "NotFound") |> ignore

@@ -26,12 +26,16 @@ pub fn by_name(params : Params, name : String) -> String {
 }
 
 ///|
-pub type HttpHandle = async (@http.Request, &@io.Reader, @http.ServerConnection) -> Unit
+pub type HttpHandle = async (
+  @http.RequestHeader,
+  &@io.BinaryReader,
+  @http.ServerConnection,
+) -> Unit
 
 ///|
 pub type Handle = async (
-  @http.Request,
-  &@io.Reader,
+  @http.RequestHeader,
+  &@io.BinaryReader,
   @http.ServerConnection,
   Params,
 ) -> Unit
@@ -67,8 +71,8 @@ fn make_node(kind : SegmentKind, name : String) -> Node {
 
 ///|
 pub type PanicHandler = async (
-  @http.Request,
-  &@io.Reader,
+  @http.RequestHeader,
+  &@io.BinaryReader,
   @http.ServerConnection,
   String,
 ) -> Unit
@@ -695,8 +699,8 @@ pub fn Router::try_redirect(
 ///|
 pub async fn Router::serve_http(
   self : Router,
-  request : @http.Request,
-  body : &@io.Reader,
+  request : @http.RequestHeader,
+  body : &@io.BinaryReader,
   conn : @http.ServerConnection,
 ) -> Unit {
   let method_str = match request.meth {

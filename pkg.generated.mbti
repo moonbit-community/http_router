@@ -2,8 +2,8 @@
 package "meguruli/http_router"
 
 import {
-  "moonbitlang/async/http",
-  "moonbitlang/async/io",
+  "moonbitlang/core/async/http",
+  "moonbitlang/core/async/io",
 }
 
 // Values
@@ -33,32 +33,32 @@ pub(all) struct Router {
   redirect_fixed_path : Bool
   handle_method_not_allowed : Bool
   handle_options : Bool
-  mut not_found : (async (@http.Request, &@io.Reader, @http.ServerConnection) -> Unit)?
-  mut method_not_allowed : (async (@http.Request, &@io.Reader, @http.ServerConnection) -> Unit)?
-  mut global_options : (async (@http.Request, &@io.Reader, @http.ServerConnection) -> Unit)?
-  mut panic_handler : (async (@http.Request, &@io.Reader, @http.ServerConnection, String) -> Unit)?
+  mut not_found : (async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection) -> Unit)?
+  mut method_not_allowed : (async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection) -> Unit)?
+  mut global_options : (async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection) -> Unit)?
+  mut panic_handler : (async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, String) -> Unit)?
 }
 pub fn Router::allowed_methods(Self, String, String) -> String raise
-pub fn Router::delete(Self, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
-pub fn Router::get(Self, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
-pub fn Router::handle(Self, String, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
-pub fn Router::head(Self, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
-pub fn Router::lookup(Self, String, String) -> ((async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit)?, Array[Param], Bool) raise
+pub fn Router::delete(Self, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::get(Self, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::handle(Self, String, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::head(Self, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::lookup(Self, String, String) -> ((async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit)?, Array[Param], Bool) raise
 pub fn Router::new() -> Self
-pub fn Router::options(Self, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
-pub fn Router::patch(Self, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
-pub fn Router::post(Self, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
-pub fn Router::put(Self, String, async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::options(Self, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::patch(Self, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::post(Self, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
+pub fn Router::put(Self, String, async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit) -> Unit raise
 pub fn Router::root_node(Self) -> Node?
-pub async fn Router::serve_http(Self, @http.Request, &@io.Reader, @http.ServerConnection) -> Unit
+pub async fn Router::serve_http(Self, @http.RequestHeader, &@io.BinaryReader, @http.ServerConnection) -> Unit
 pub fn Router::try_redirect(Self, String, String) -> (String?, Int32) raise
 
 // Type aliases
-pub type Handle = async (@http.Request, &@io.Reader, @http.ServerConnection, Array[Param]) -> Unit
+pub type Handle = async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, Array[Param]) -> Unit
 
-pub type HttpHandle = async (@http.Request, &@io.Reader, @http.ServerConnection) -> Unit
+pub type HttpHandle = async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection) -> Unit
 
-pub type PanicHandler = async (@http.Request, &@io.Reader, @http.ServerConnection, String) -> Unit
+pub type PanicHandler = async (@http.RequestHeader, &@io.BinaryReader, @http.ServerConnection, String) -> Unit
 
 pub type Params = Array[Param]
 
