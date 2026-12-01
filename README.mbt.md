@@ -1,6 +1,6 @@
 ## http_router (MoonBit High-Performance HTTP Router)
 
-A high-performance HTTP router implemented in MoonBit, built on top of the `moonbitlang/async` library and inspired by the widely used Go project [`julienschmidt/httprouter`](https://github.com/julienschmidt/httprouter).  
+A high-performance HTTP router implemented in MoonBit, built on top of the `moonbitlang/core/async` library and inspired by the widely used Go project [`julienschmidt/httprouter`](https://github.com/julienschmidt/httprouter).
 It provides fast and predictable route matching suitable for building web services, APIs and gateways in MoonBit.
 
 This project can be used as:
@@ -31,7 +31,7 @@ This project can be used as:
   - HEAD automatically falls back to the GET handler
   - Panic recovery via a customizable `PanicHandler`
 - **Async HTTP integration**
-  - Uses `moonbitlang/async`.
+  - Uses `moonbitlang/core/async`.
   - Exposes `Router::serve_http` for direct integration with an HTTP server.
 
 ---
@@ -40,7 +40,7 @@ This project can be used as:
 
 - **Language**: MoonBit
 - **Core dependency**:
-  - `moonbitlang/async` (async support, timing, async tests/benchmarks)
+  - `moonbitlang/core/async` (async support, timing, async tests/benchmarks)
 - Dependencies are declared in:
   - `moon.mod.json`
   - `moon.pkg.json`
@@ -91,7 +91,7 @@ let router = Router::new()
 
 // Static route
 router.get("/hello", async fn(req, body, conn, _params) -> Unit {
-  conn.send_response(200, "OK", extra_headers={}) |> ignore
+  conn.send_response(200, "OK", extra_headers={})
   conn.end_response()
 })
 
@@ -99,7 +99,7 @@ router.get("/hello", async fn(req, body, conn, _params) -> Unit {
 router.get("/user/:id", async fn(req, body, conn, params) -> Unit {
   let user_id = by_name(params, "id")
   // handle user_id ...
-  conn.send_response(200, "OK") |> ignore
+  conn.send_response(200, "OK")
   conn.end_response()
 })
 
@@ -107,7 +107,7 @@ router.get("/user/:id", async fn(req, body, conn, params) -> Unit {
 router.get("/static/*filepath", async fn(req, body, conn, params) -> Unit {
   let path = by_name(params, "filepath")
   // serve static file at path ...
-  conn.send_response(200, "OK") |> ignore
+  conn.send_response(200, "OK")
   conn.end_response()
 })
 

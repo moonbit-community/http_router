@@ -1,11 +1,10 @@
 import {
-  "moonbitlang/async",
-  "moonbitlang/async/http",
-  "moonbitlang/async/io",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/http",
+  "moonbitlang/core/async/io",
 }
 
 options(
-  deps: { "moonbitlang/async": "0.18.0" },
   targets: {
     "http_router.mbt": [ "native" ],
     "http_router_test.mbt": [ "native" ],
